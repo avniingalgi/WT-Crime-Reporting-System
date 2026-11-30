@@ -56,7 +56,7 @@ export const AuthProvider = ({ children }) => {
       const res = await api.auth.register(data);
       if (res.success && res.data?.user) {
         setUser(res.data.user);
-        addToast('Registration successful! Welcome to CrimeGuard.', 'success');
+        addToast(res.message || 'Registration successful! Welcome to CrimeGuard.', 'success');
         return res.data.user;
       }
       throw new Error(res.message || 'Registration failed.');

@@ -316,6 +316,63 @@ let mockUsersList = [
   { id: 9, full_name: 'Alex Rivera', email: 'citizen.alex@example.com', role: 'citizen', status: 'active', phone: '+1 (555) 019-3003', created_at: '2026-10-01 10:10:00' },
 ];
 
+const REGISTERED_MOCK_USERS_KEY = 'crimeguard_registered_mock_users';
+const getStoredMockUsers = () => {
+  try {
+    const stored = localStorage.getItem(REGISTERED_MOCK_USERS_KEY);
+    const parsed = stored ? JSON.parse(stored) : [];
+    return Array.isArray(parsed) ? parsed.filter((user) => (
+      user
+      && typeof user.email === 'string'
+      && typeof user.password_hash === 'string'
+      && typeof user.password_salt === 'string'
+    )) : [];
+  } catch (err) {
+    return [];
+  }
+};
+
+let registeredMockUsers = getStoredMockUsers();
+mockUsersList.push(...registeredMockUsers.map(({ password_hash, password_salt, ...user }) => user));
+
+const bytesToHex = (bytes) => Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+const hexToBytes = (hex) => new Uint8Array(hex.match(/.{2}/g).map((byte) => parseInt(byte, 16)));
+
+const hashMockPassword = async (password, salt) => {
+  if (!globalThis.crypto?.subtle) {
+    throw new Error('Secure password storage is unavailable in this browser. Use the PHP backend to register.');
+  }
+
+  const key = await globalThis.crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(password),
+    'PBKDF2',
+    false,
+    ['deriveBits'],
+  );
+  const hash = await globalThis.crypto.subtle.deriveBits({
+    name: 'PBKDF2',
+    salt: hexToBytes(salt),
+    iterations: 100000,
+    hash: 'SHA-256',
+  }, key, 256);
+
+  return bytesToHex(new Uint8Array(hash));
+};
+
+const createMockPasswordRecord = async (password) => {
+  if (!globalThis.crypto?.getRandomValues) {
+    throw new Error('Secure password storage is unavailable in this browser. Use the PHP backend to register.');
+  }
+  const salt = bytesToHex(globalThis.crypto.getRandomValues(new Uint8Array(16)));
+  return { password_salt: salt, password_hash: await hashMockPassword(password, salt) };
+};
+
+const verifyMockPassword = async (password, user) => {
+  const candidate = await hashMockPassword(password, user.password_salt);
+  return candidate === user.password_hash;
+};
+
 let mockAuditLogs = [
   { id: 1, user_name: 'System Administrator', user_role: 'admin', action: 'SYSTEM_INIT', entity_type: 'system', entity_id: '0', details: 'Database schema and seed initialized', ip_address: '127.0.0.1', created_at: '2026-09-01 10:00:00' },
   { id: 2, user_name: 'Johnathan Doe', user_role: 'citizen', action: 'REPORT_SUBMITTED', entity_type: 'crime_reports', entity_id: '1', details: 'Filed complaint CR-2026-08192 (Cybercrime)', ip_address: '192.168.1.104', created_at: '2026-10-10 14:45:00' },
@@ -327,6 +384,10 @@ let mockAuditLogs = [
 
 // Helper: check if real backend is responding
 let isBackendLive = false;
+const isBackendUnavailable = (err) => (
+  !err.response || [502, 503, 504].includes(err.response.status)
+);
+
 export const checkBackendHealth = async () => {
   try {
     const res = await apiClient.get('/index.php', { timeout: 2000 });
@@ -358,8 +419,29 @@ export const api = {
         isBackendLive = true;
         return res.data;
       } catch (err) {
-        // Fallback for Demo
+        // Honor server-side validation/authentication failures. Use the local fallback
+        // only for accounts registered while the PHP backend was unavailable.
+        if (err.response && ![401, 404].includes(err.response.status) && !isBackendUnavailable(err)) {
+          throw new Error(err.response.data?.message || 'Unable to sign in.');
+        }
+
         const normalizedEmail = (email || '').trim().toLowerCase();
+        const registeredUser = registeredMockUsers.find(
+          (user) => user.email.trim().toLowerCase() === normalizedEmail,
+        );
+
+        if (registeredUser) {
+          if (!password || !(await verifyMockPassword(password, registeredUser))) {
+            throw new Error('Invalid email or password.');
+          }
+          const { password_hash, password_salt, ...user } = registeredUser;
+          return {
+            success: true,
+            message: 'Signed in successfully (Demo Mode).',
+            data: { user, csrf_token: 'mock-csrf-token-xyz' },
+          };
+        }
+
         const emailMap = {
           'john.citizen@email.com': 'citizen',
           'citizen.john@example.com': 'citizen',
@@ -396,7 +478,16 @@ export const api = {
         isBackendLive = true;
         return res.data;
       } catch (err) {
-        // Fallback demo citizen registration
+        if (err.response && !isBackendUnavailable(err)) {
+          throw new Error(err.response.data?.message || 'Unable to register this account.');
+        }
+
+        const normalizedEmail = (data.email || '').trim().toLowerCase();
+        if (mockUsersList.some((user) => user.email.trim().toLowerCase() === normalizedEmail)) {
+          throw new Error('This email address is already registered. Please sign in or use a different email.');
+        }
+
+        const passwordRecord = await createMockPasswordRecord(data.password);
         const newId = Date.now();
         const newUser = {
           id: newId,
@@ -406,8 +497,17 @@ export const api = {
           role: 'citizen',
           status: 'active',
           avatar_url: null,
+          created_at: new Date().toISOString().replace('T', ' ').substring(0, 19),
         };
-        mockUsersList.push(newUser);
+        const registeredUser = { ...newUser, ...passwordRecord };
+        try {
+          registeredMockUsers = [...registeredMockUsers, registeredUser];
+          localStorage.setItem(REGISTERED_MOCK_USERS_KEY, JSON.stringify(registeredMockUsers));
+        } catch (storageError) {
+          registeredMockUsers = registeredMockUsers.filter((user) => user.id !== newId);
+          throw new Error('Could not save this demo account in this browser. Check browser storage and try again.');
+        }
+        mockUsersList.unshift(newUser);
         return {
           success: true,
           message: 'Account registered successfully (Demo Mode).',
