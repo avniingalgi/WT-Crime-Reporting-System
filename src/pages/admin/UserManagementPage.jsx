@@ -140,6 +140,7 @@ export const UserManagementPage = () => {
         <div className="relative flex-1">
           <Search className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
           <input
+            aria-label="Search users by name, email, or badge number"
             type="text"
             placeholder="Search by name, email, or badge number..."
             value={search}
@@ -149,6 +150,7 @@ export const UserManagementPage = () => {
         </div>
 
         <select
+          aria-label="Filter users by role"
           value={roleFilter}
           onChange={(e) => setRoleFilter(e.target.value)}
           className="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:ring-2 focus:ring-sky-500"
@@ -256,8 +258,9 @@ export const UserManagementPage = () => {
         <div className="space-y-3 text-xs text-left">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block font-semibold text-slate-700 mb-1">Full Legal Name</label>
+              <label htmlFor="new-user-name" className="block font-semibold text-slate-700 mb-1">Full Legal Name</label>
               <input
+                id="new-user-name"
                 type="text"
                 required
                 placeholder="e.g. Inspector Marcus Brody"
@@ -267,8 +270,9 @@ export const UserManagementPage = () => {
               />
             </div>
             <div>
-              <label className="block font-semibold text-slate-700 mb-1">Email Address</label>
+              <label htmlFor="new-user-email" className="block font-semibold text-slate-700 mb-1">Email Address</label>
               <input
+                id="new-user-email"
                 type="email"
                 required
                 placeholder="name@crimeguard.org"
@@ -281,8 +285,9 @@ export const UserManagementPage = () => {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block font-semibold text-slate-700 mb-1">Assigned Role</label>
+              <label htmlFor="new-user-role" className="block font-semibold text-slate-700 mb-1">Assigned Role</label>
               <select
+                id="new-user-role"
                 value={createForm.role}
                 onChange={(e) => setCreateForm({ ...createForm, role: e.target.value })}
                 className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:ring-2 focus:ring-sky-500"
@@ -294,8 +299,9 @@ export const UserManagementPage = () => {
               </select>
             </div>
             <div>
-              <label className="block font-semibold text-slate-700 mb-1">Initial Password (min 8 chars)</label>
+              <label htmlFor="new-user-password" className="block font-semibold text-slate-700 mb-1">Initial Password (min 8 chars)</label>
               <input
+                id="new-user-password"
                 type="password"
                 required
                 placeholder="••••••••"
@@ -313,8 +319,9 @@ export const UserManagementPage = () => {
               </span>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[11px] text-slate-500 mb-0.5">Badge Number</label>
+                  <label htmlFor="new-user-badge" className="block text-[11px] text-slate-500 mb-0.5">Badge Number</label>
                   <input
+                    id="new-user-badge"
                     type="text"
                     placeholder="e.g. CP-9901"
                     value={createForm.badge_number}
@@ -323,8 +330,9 @@ export const UserManagementPage = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-slate-500 mb-0.5">Rank Title</label>
+                  <label htmlFor="new-user-rank" className="block text-[11px] text-slate-500 mb-0.5">Rank Title</label>
                   <input
+                    id="new-user-rank"
                     type="text"
                     placeholder="e.g. Detective Inspector"
                     value={createForm.rank}

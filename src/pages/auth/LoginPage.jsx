@@ -109,9 +109,9 @@ export const LoginPage = () => {
 
         {/* Role Selection Tabs */}
         <div className="space-y-1.5">
-          <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
+          <p className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
             Select Your Role
-          </label>
+          </p>
           <div className="grid grid-cols-3 gap-2">
             <button
               type="button"
@@ -162,7 +162,7 @@ export const LoginPage = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="login-email" className="block text-xs font-semibold text-slate-700">
                   Email Address
                 </label>
                 <button
@@ -177,6 +177,7 @@ export const LoginPage = () => {
               <div className="relative">
                 <Mail className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
                 <input
+                  id="login-email"
                   type="email"
                   required
                   value={email}
@@ -189,7 +190,7 @@ export const LoginPage = () => {
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="login-password" className="block text-xs font-semibold text-slate-700">
                   Password
                 </label>
                 <Link
@@ -202,6 +203,7 @@ export const LoginPage = () => {
               <div className="relative">
                 <Lock className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
                 <input
+                  id="login-password"
                   type={showPassword ? 'text' : 'password'}
                   required
                   value={password}

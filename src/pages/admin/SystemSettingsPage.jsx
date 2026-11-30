@@ -93,8 +93,9 @@ export const SystemSettingsPage = () => {
         <form onSubmit={handleSaveSettings} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Application Name</label>
+              <label htmlFor="settings-app-name" className="block text-xs font-semibold text-slate-700 mb-1">Application Name</label>
               <input
+                id="settings-app-name"
                 type="text"
                 value={appName}
                 onChange={(e) => setAppName(e.target.value)}
@@ -102,8 +103,9 @@ export const SystemSettingsPage = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Emergency Numbers Display</label>
+              <label htmlFor="settings-emergency-numbers" className="block text-xs font-semibold text-slate-700 mb-1">Emergency Numbers Display</label>
               <input
+                id="settings-emergency-numbers"
                 type="text"
                 value={emergencyPhone}
                 onChange={(e) => setEmergencyPhone(e.target.value)}
@@ -115,6 +117,7 @@ export const SystemSettingsPage = () => {
           <div className="pt-2">
             <label className="flex items-center gap-3 cursor-pointer">
               <input
+                id="settings-maintenance-mode"
                 type="checkbox"
                 checked={maintenanceMode}
                 onChange={(e) => setMaintenanceMode(e.target.checked)}

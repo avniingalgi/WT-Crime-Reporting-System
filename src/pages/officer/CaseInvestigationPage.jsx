@@ -389,8 +389,9 @@ export const CaseInvestigationPage = () => {
 
             <form onSubmit={handleAddNote} className="space-y-3">
               <div className="flex items-center gap-3">
-                <label className="text-xs font-semibold text-slate-700">Note Type:</label>
+                <label htmlFor="investigation-note-type" className="text-xs font-semibold text-slate-700">Note Type:</label>
                 <select
+                  id="investigation-note-type"
                   value={noteType}
                   onChange={(e) => setNoteType(e.target.value)}
                   className="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium focus:ring-2 focus:ring-sky-500"
@@ -404,6 +405,7 @@ export const CaseInvestigationPage = () => {
               </div>
 
               <textarea
+                aria-label="Confidential investigation note"
                 required
                 rows={3}
                 placeholder="Record confidential investigative finding, interview outcome, or search execution..."
@@ -464,6 +466,7 @@ export const CaseInvestigationPage = () => {
             <h3 className="font-bold text-slate-900 text-sm">Add Actionable Investigation Task</h3>
             <form onSubmit={handleAddTask} className="flex flex-col sm:flex-row gap-3">
               <input
+                aria-label="Investigation task description"
                 type="text"
                 required
                 placeholder="Task description (e.g., Pull CCTV from intersection, issue bank freeze order)..."
@@ -472,6 +475,7 @@ export const CaseInvestigationPage = () => {
                 className="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-sky-500"
               />
               <input
+                aria-label="Investigation task due date"
                 type="date"
                 value={taskDueDate}
                 onChange={(e) => setTaskDueDate(e.target.value)}
@@ -504,6 +508,7 @@ export const CaseInvestigationPage = () => {
                 >
                   <div className="flex items-start gap-3">
                     <input
+                      aria-label={`${t.status === 'completed' ? 'Reopen' : 'Complete'} task: ${t.title}`}
                       type="checkbox"
                       checked={t.status === 'completed'}
                       onChange={() => handleToggleTask(t.id, t.status)}
@@ -550,6 +555,7 @@ export const CaseInvestigationPage = () => {
             <form onSubmit={handleUploadEvidence} className="space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <input
+                  aria-label="Evidence file to upload"
                   type="file"
                   required
                   accept=".pdf,.png,.jpg,.jpeg,.mp4,.docx,.zip"
@@ -557,6 +563,7 @@ export const CaseInvestigationPage = () => {
                   className="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100"
                 />
                 <input
+                  aria-label="Evidence description or forensic note"
                   type="text"
                   placeholder="Evidence description / forensic note..."
                   value={evidenceDesc}
@@ -672,8 +679,9 @@ export const CaseInvestigationPage = () => {
       >
         <div className="space-y-4 text-xs text-left">
           <div>
-            <label className="block font-bold text-slate-700 mb-1">Target Case Status</label>
+            <label htmlFor="target-case-status" className="block font-bold text-slate-700 mb-1">Target Case Status</label>
             <select
+              id="target-case-status"
               value={targetStatus}
               onChange={(e) => setTargetStatus(e.target.value)}
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold focus:ring-2 focus:ring-sky-500"
@@ -687,10 +695,11 @@ export const CaseInvestigationPage = () => {
           </div>
 
           <div>
-            <label className="block font-bold text-slate-700 mb-1">
+            <label htmlFor="public-case-update" className="block font-bold text-slate-700 mb-1">
               Public Note for Complainant (Citizen will see this on tracking timeline)
             </label>
             <textarea
+              id="public-case-update"
               rows={2}
               placeholder="e.g. Subpoena issued to financial intermediary; forensic fingerprints logged..."
               value={publicUpdateComment}
@@ -700,10 +709,11 @@ export const CaseInvestigationPage = () => {
           </div>
 
           <div>
-            <label className="block font-bold text-slate-700 mb-1">
+            <label htmlFor="internal-case-rationale" className="block font-bold text-slate-700 mb-1">
               Internal Confidential Rationale (Officers &amp; Supervisors only)
             </label>
             <textarea
+              id="internal-case-rationale"
               rows={2}
               placeholder="Internal justification for supervisor review and compliance audit..."
               value={internalComment}
@@ -714,10 +724,11 @@ export const CaseInvestigationPage = () => {
 
           {(targetStatus === 'resolved' || targetStatus === 'dismissed') && (
             <div>
-              <label className="block font-bold text-emerald-800 mb-1">
+              <label htmlFor="case-resolution-summary" className="block font-bold text-emerald-800 mb-1">
                 Final Case Summary / Resolution Details
               </label>
               <textarea
+                id="case-resolution-summary"
                 rows={2}
                 placeholder="State final disposition (e.g., Assets repatriated, charges filed, suspect in custody)..."
                 value={resolutionSummary}

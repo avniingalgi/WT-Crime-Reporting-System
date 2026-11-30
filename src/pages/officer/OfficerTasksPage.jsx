@@ -49,6 +49,7 @@ export const OfficerTasksPage = () => {
         <h3 className="font-bold text-slate-900 text-sm">Add Follow-Up Task</h3>
         <form onSubmit={handleAddTask} className="flex flex-col sm:flex-row gap-3">
           <input
+            aria-label="New investigation task title"
             type="text"
             required
             placeholder="Actionable task title..."
@@ -57,6 +58,7 @@ export const OfficerTasksPage = () => {
             className="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-sky-500"
           />
           <input
+            aria-label="New investigation task due date"
             type="date"
             value={newDueDate}
             onChange={(e) => setNewDueDate(e.target.value)}
@@ -76,6 +78,7 @@ export const OfficerTasksPage = () => {
           <div key={t.id} className="p-4 flex items-center justify-between gap-4 hover:bg-slate-50">
             <div className="flex items-start gap-3">
               <input
+                aria-label={`${t.status === 'completed' ? 'Reopen' : 'Complete'} task: ${t.title}`}
                 type="checkbox"
                 checked={t.status === 'completed'}
                 onChange={() => toggleTask(t.id)}

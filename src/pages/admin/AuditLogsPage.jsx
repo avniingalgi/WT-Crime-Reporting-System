@@ -41,6 +41,7 @@ export const AuditLogsPage = () => {
         <div className="relative flex-1">
           <Search className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
           <input
+            aria-label="Search audit logs by details, IP address, or user name"
             type="text"
             placeholder="Search by details, IP address, or user name..."
             value={search}
@@ -50,6 +51,7 @@ export const AuditLogsPage = () => {
         </div>
 
         <select
+          aria-label="Filter audit logs by action"
           value={actionFilter}
           onChange={(e) => setActionFilter(e.target.value)}
           className="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold focus:ring-2 focus:ring-sky-500"

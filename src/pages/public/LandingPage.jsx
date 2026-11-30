@@ -67,6 +67,7 @@ export const LandingPage = () => {
             >
               <Search className="w-4 h-4 text-slate-400 ml-3 shrink-0" />
               <input
+                aria-label="Enter a case reference ID to track"
                 type="text"
                 placeholder="Lookup Case ID (e.g. CR-2026-08192)"
                 value={trackRef}

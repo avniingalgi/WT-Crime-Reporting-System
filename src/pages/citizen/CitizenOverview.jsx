@@ -309,10 +309,11 @@ export const CitizenOverview = () => {
             <form onSubmit={handleReportSubmit} className="p-6 sm:p-8 space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  <label htmlFor="quick-report-category" className="block text-xs font-bold text-slate-700 mb-1.5">
                     Crime Category <span className="text-rose-500">*</span>
                   </label>
                   <select
+                    id="quick-report-category"
                     value={form.category_id}
                     onChange={(e) => setForm({ ...form, category_id: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 text-xs bg-white"
@@ -327,10 +328,11 @@ export const CitizenOverview = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  <label htmlFor="quick-report-priority" className="block text-xs font-bold text-slate-700 mb-1.5">
                     Priority / Urgency
                   </label>
                   <select
+                    id="quick-report-priority"
                     value={form.priority}
                     onChange={(e) => setForm({ ...form, priority: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 text-xs bg-white"
@@ -345,12 +347,13 @@ export const CitizenOverview = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  <label htmlFor="quick-report-date" className="block text-xs font-bold text-slate-700 mb-1.5">
                     Incident Date <span className="text-rose-500">*</span>
                   </label>
                   <div className="relative">
                     <Calendar className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
                     <input
+                      id="quick-report-date"
                       type="date"
                       value={form.incident_date}
                       onChange={(e) => setForm({ ...form, incident_date: e.target.value })}
@@ -362,12 +365,13 @@ export const CitizenOverview = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                  <label htmlFor="quick-report-time" className="block text-xs font-bold text-slate-700 mb-1.5">
                     Incident Time (approximate)
                   </label>
                   <div className="relative">
                     <Clock className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
                     <input
+                      id="quick-report-time"
                       type="time"
                       value={form.incident_time}
                       onChange={(e) => setForm({ ...form, incident_time: e.target.value })}
@@ -378,12 +382,13 @@ export const CitizenOverview = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label htmlFor="quick-report-location" className="block text-xs font-bold text-slate-700 mb-1.5">
                   Specific Location / Landmark <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
                   <MapPin className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
                   <input
+                    id="quick-report-location"
                     type="text"
                     required
                     value={form.incident_location}
@@ -395,10 +400,11 @@ export const CitizenOverview = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label htmlFor="quick-report-description" className="block text-xs font-bold text-slate-700 mb-1.5">
                   Incident Narrative &amp; Details <span className="text-rose-500">*</span>
                 </label>
                 <textarea
+                  id="quick-report-description"
                   required
                   rows={4}
                   value={form.description}
@@ -413,14 +419,15 @@ export const CitizenOverview = () => {
 
               {/* Optional Evidence Files */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <p className="block text-xs font-bold text-slate-700 mb-1.5">
                   Supporting Evidence / Photos (Optional)
-                </label>
+                </p>
                 <div className="border-2 border-dashed border-slate-300 rounded-2xl p-4 text-center hover:border-sky-500 transition">
                   <Upload className="w-6 h-6 text-slate-400 mx-auto mb-1" />
                   <label className="cursor-pointer text-xs font-bold text-sky-600 hover:text-sky-700">
                     <span>Upload files</span>
                     <input
+                      id="quick-report-evidence"
                       type="file"
                       multiple
                       accept="image/*,.pdf,.doc,.docx"
@@ -476,6 +483,7 @@ export const CitizenOverview = () => {
             <div className="relative">
               <Search className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
               <input
+                aria-label="Search reports by reference or category"
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}

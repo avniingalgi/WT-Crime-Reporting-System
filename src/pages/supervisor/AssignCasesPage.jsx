@@ -101,10 +101,11 @@ export const AssignCasesPage = () => {
             <h3 className="font-bold text-slate-900 text-base">New Case Assignment</h3>
             <form onSubmit={handleAssign} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="assignment-report" className="block text-xs font-semibold text-slate-700 mb-1">
                   Target Case Docket
                 </label>
                 <select
+                  id="assignment-report"
                   required
                   value={selectedReportId}
                   onChange={(e) => setSelectedReportId(e.target.value)}
@@ -119,10 +120,11 @@ export const AssignCasesPage = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="assignment-officer" className="block text-xs font-semibold text-slate-700 mb-1">
                   Designate Investigating Detective
                 </label>
                 <select
+                  id="assignment-officer"
                   required
                   value={selectedOfficerId}
                   onChange={(e) => setSelectedOfficerId(e.target.value)}
@@ -137,10 +139,11 @@ export const AssignCasesPage = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="assignment-deadline" className="block text-xs font-semibold text-slate-700 mb-1">
                   Initial Inquiry Deadline
                 </label>
                 <input
+                  id="assignment-deadline"
                   type="date"
                   value={deadline}
                   onChange={(e) => setDeadline(e.target.value)}
@@ -149,10 +152,11 @@ export const AssignCasesPage = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="assignment-notes" className="block text-xs font-semibold text-slate-700 mb-1">
                   Supervisory Directives &amp; Action Notes
                 </label>
                 <textarea
+                  id="assignment-notes"
                   rows={3}
                   placeholder="Directives for assigned detective regarding evidence preservation, witness statements, or surveillance requests..."
                   value={notes}

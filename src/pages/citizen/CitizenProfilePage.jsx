@@ -47,10 +47,11 @@ export const CitizenProfilePage = () => {
 
         <form onSubmit={handleSave} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Full Legal Name</label>
+            <label htmlFor="profile-full-name" className="block text-xs font-semibold text-slate-700 mb-1">Full Legal Name</label>
             <div className="relative">
               <User className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
               <input
+                id="profile-full-name"
                 type="text"
                 required
                 value={form.full_name}
@@ -62,10 +63,11 @@ export const CitizenProfilePage = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+              <label htmlFor="profile-email" className="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
               <div className="relative">
                 <Mail className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
                 <input
+                  id="profile-email"
                   type="email"
                   disabled
                   value={form.email}
@@ -76,10 +78,11 @@ export const CitizenProfilePage = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Phone Number</label>
+              <label htmlFor="profile-phone" className="block text-xs font-semibold text-slate-700 mb-1">Phone Number</label>
               <div className="relative">
                 <Phone className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
                 <input
+                  id="profile-phone"
                   type="tel"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}

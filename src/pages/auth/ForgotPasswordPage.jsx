@@ -51,12 +51,13 @@ export const ForgotPasswordPage = () => {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="registered-email" className="block text-xs font-semibold text-slate-700 mb-1">
                   Registered Email Address
                 </label>
                 <div className="relative">
                   <Mail className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
                   <input
+                    id="registered-email"
                     type="email"
                     required
                     value={email}

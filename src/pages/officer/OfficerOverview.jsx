@@ -210,6 +210,7 @@ export const OfficerOverview = () => {
             <div className="relative">
               <Search className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
               <input
+                aria-label="Search cases by case number, category, or citizen"
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -219,6 +220,7 @@ export const OfficerOverview = () => {
             </div>
 
             <select
+              aria-label="Filter cases by status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               className="px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500 bg-white"
@@ -358,10 +360,11 @@ export const OfficerOverview = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                  <label htmlFor="dashboard-case-status" className="block text-[11px] font-semibold text-slate-600 mb-1">
                     New Status
                   </label>
                   <select
+                    id="dashboard-case-status"
                     value={newStatus}
                     onChange={(e) => setNewStatus(e.target.value)}
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-sky-500 bg-white"
@@ -374,10 +377,11 @@ export const OfficerOverview = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                  <label htmlFor="dashboard-status-remark" className="block text-[11px] font-semibold text-slate-600 mb-1">
                     Citizen Progress Remark
                   </label>
                   <input
+                    id="dashboard-status-remark"
                     type="text"
                     value={statusComment}
                     onChange={(e) => setStatusComment(e.target.value)}
@@ -406,6 +410,7 @@ export const OfficerOverview = () => {
               </h4>
 
               <textarea
+                aria-label="Confidential investigation note"
                 rows={3}
                 value={noteText}
                 onChange={(e) => setNoteText(e.target.value)}

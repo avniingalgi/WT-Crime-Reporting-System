@@ -198,6 +198,7 @@ export const SupervisorOverview = () => {
 
                 <div className="flex items-center gap-2 self-end sm:self-center">
                   <select
+                    aria-label={`Assign ${rpt.reference_number} to an officer`}
                     defaultValue=""
                     disabled={assigningId === rpt.id}
                     onChange={(e) => {

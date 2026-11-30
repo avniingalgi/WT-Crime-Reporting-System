@@ -73,12 +73,13 @@ export const RegisterPage = () => {
         <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-md">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label htmlFor="register-full-name" className="block text-xs font-semibold text-slate-700 mb-1">
                 Full Legal Name <span className="text-rose-500">*</span>
               </label>
               <div className="relative">
                 <User className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
                 <input
+                  id="register-full-name"
                   type="text"
                   required
                   value={formData.full_name}
@@ -91,12 +92,13 @@ export const RegisterPage = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="register-email" className="block text-xs font-semibold text-slate-700 mb-1">
                   Email Address <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
                   <Mail className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
                   <input
+                    id="register-email"
                     type="email"
                     required
                     value={formData.email}
@@ -108,12 +110,13 @@ export const RegisterPage = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="register-phone" className="block text-xs font-semibold text-slate-700 mb-1">
                   Phone Number
                 </label>
                 <div className="relative">
                   <Phone className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
                   <input
+                    id="register-phone"
                     type="tel"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -126,12 +129,13 @@ export const RegisterPage = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="register-password" className="block text-xs font-semibold text-slate-700 mb-1">
                   Password (min 8 chars) <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
                   <Lock className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
                   <input
+                    id="register-password"
                     type="password"
                     required
                     value={formData.password}
@@ -143,12 +147,13 @@ export const RegisterPage = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="register-confirm-password" className="block text-xs font-semibold text-slate-700 mb-1">
                   Confirm Password <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
                   <Lock className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
                   <input
+                    id="register-confirm-password"
                     type="password"
                     required
                     value={formData.confirm_password}

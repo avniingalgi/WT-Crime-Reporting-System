@@ -84,6 +84,7 @@ export const MyReportsPage = () => {
         <form onSubmit={handleSearchSubmit} className="relative flex-1">
           <Search className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
           <input
+            aria-label="Search reports by case ID, address, or description"
             type="text"
             placeholder="Search by Case ID, address, or description..."
             value={search}
@@ -94,6 +95,7 @@ export const MyReportsPage = () => {
 
         <div className="flex items-center gap-2">
           <select
+            aria-label="Filter reports by status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             className="px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-sky-500"
@@ -109,6 +111,7 @@ export const MyReportsPage = () => {
           </select>
 
           <select
+            aria-label="Filter reports by priority"
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value)}
             className="px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-sky-500"

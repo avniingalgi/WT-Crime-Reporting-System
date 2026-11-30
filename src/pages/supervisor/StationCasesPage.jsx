@@ -47,6 +47,7 @@ export const StationCasesPage = () => {
         <div className="relative flex-1">
           <Search className="absolute left-3.5 top-3 w-4 h-4 text-slate-400" />
           <input
+            aria-label="Search cases by case ID, address, or assigned detective"
             type="text"
             placeholder="Search by Case ID, address, or assigned detective..."
             value={search}
@@ -56,6 +57,7 @@ export const StationCasesPage = () => {
         </div>
 
         <select
+          aria-label="Filter cases by status"
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
           className="px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:ring-2 focus:ring-sky-500"

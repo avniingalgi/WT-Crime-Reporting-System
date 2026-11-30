@@ -213,10 +213,11 @@ export const ReportCrimePage = () => {
         {currentStep === 1 && (
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label htmlFor="report-category" className="block text-xs font-semibold text-slate-700 mb-1">
                 Crime Category *
               </label>
               <select
+                id="report-category"
                 value={form.category_id}
                 onChange={(e) => setForm({ ...form, category_id: e.target.value })}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 text-xs font-medium"
@@ -231,12 +232,13 @@ export const ReportCrimePage = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="incident-date" className="block text-xs font-semibold text-slate-700 mb-1">
                   Incident Date *
                 </label>
                 <div className="relative">
                   <Calendar className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" />
                   <input
+                    id="incident-date"
                     type="date"
                     required
                     value={form.incident_date}
@@ -247,12 +249,13 @@ export const ReportCrimePage = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="incident-time" className="block text-xs font-semibold text-slate-700 mb-1">
                   Incident Time
                 </label>
                 <div className="relative">
                   <Clock className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" />
                   <input
+                    id="incident-time"
                     type="time"
                     value={form.incident_time}
                     onChange={(e) => setForm({ ...form, incident_time: e.target.value })}
@@ -263,12 +266,13 @@ export const ReportCrimePage = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label htmlFor="incident-location" className="block text-xs font-semibold text-slate-700 mb-1">
                 Incident Location / Address *
               </label>
               <div className="relative">
                 <MapPin className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" />
                 <input
+                  id="incident-location"
                   type="text"
                   required
                   placeholder="e.g. Near Market Plaza, Sector 4, Main Street"
@@ -285,10 +289,11 @@ export const ReportCrimePage = () => {
         {currentStep === 2 && (
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label htmlFor="incident-description" className="block text-xs font-semibold text-slate-700 mb-1">
                 Incident Description *
               </label>
               <textarea
+                id="incident-description"
                 rows={5}
                 required
                 placeholder="Describe what occurred, any suspects observed, vehicles, or sequence of events..."
@@ -302,14 +307,15 @@ export const ReportCrimePage = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <p className="block text-xs font-semibold text-slate-700 mb-1">
                 Attach Photos / Documents (Optional)
-              </label>
+              </p>
               <label className="border-2 border-dashed border-slate-300 rounded-2xl p-4 flex flex-col items-center justify-center cursor-pointer hover:bg-slate-50 transition text-center">
                 <Upload className="w-6 h-6 text-slate-400 mb-1" />
                 <span className="text-xs font-semibold text-slate-700">Click to upload files</span>
                 <span className="text-[10px] text-slate-400">Photos (JPG, PNG) or PDFs</span>
                 <input
+                  id="report-evidence"
                   type="file"
                   multiple
                   onChange={handleFileChange}
