@@ -1,0 +1,6 @@
+# Prevent execution of scripts in uploads directory
+Options -Indexes
+<FilesMatch "\.(php|phtml|php3|php4|php5|phps|pl|py|cgi)$">
+    Deny from all
+</FilesMatch>
+
